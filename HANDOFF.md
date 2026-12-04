@@ -5,6 +5,13 @@
 
 ---
 
+## ⚠️ 成品資料夾狀態提醒（2026-11-06 repo 檢查時補記）
+- commit `94a5894`（2026-08-19）在新增 50 支成品的同時，**刪除了 54 個較早的 `output/` 資料夾**（AI Agent 基本功 EP02–EP04、OpenCode EP04/EP05、AntiGravity 系列、課程計畫第一支等），且沒有 rename 紀錄。
+- 本檔下方各集工作紀錄引用的 `output/<標題>/` 路徑，有 25 個已不在工作樹中；**檔案仍完整保存在 git 歷史**。
+- 要看被刪清單：`git -c core.quotePath=false show 94a5894 --name-status | grep "^D"`
+- 要救回單一集：`git checkout 94a5894^ -- "output/<資料夾名>"`
+- 若刪除是刻意封存（例如成品已搬到 yt-pack），請在此處改寫成「已封存」並註明去處，下一個接手者才不會白找。
+
 ## 目前狀態（最新）
 - **更新時間**：2026-08-16
 - **最後操作者**：Claude Code（Opus 5）
@@ -542,7 +549,7 @@
 - **VFR 原始檔會讓 auto-editor 輸出黑幀**（EP07 實際踩到：2:37 後全黑、僅剩聲音）。預防：smart-cut 前先 `ffprobe` 看 `avg_frame_rate` 是否為非整數比（如 `260793000/8693101`），是 VFR 就先轉 CFR（`ffmpeg -fps_mode cfr -r 30 -c:v libx264 -crf 18 -c:a copy`）再剪；音訊 copy 不動，剪輯點與時間軸不變。**已修復（2026-06-12）**：`smart_cut.py` 現會自動偵測 VFR 並先轉 CFR 暫存檔再剪、完成後刪暫存檔；SKILL.md 踩坑段亦已補充。
 - 封面 png 是 1536x1024（3:2），YouTube 建議 1280x720（16:9）— 視覺上沒太大差，需要的話可以後處理裁切
 - smart-cut 預設 threshold 0.04 對這位口播者太鬆，這支影片用 0.06 才剛好。下一支可以先試 0.05 找平衡。
-- `auto-editor.exe` 安裝在 `C:\Users\mathr\AppData\Roaming\Python\Python314\Scripts`，該路徑不在 PATH；但 `smart_cut.py` 會走 `python -m auto_editor`，所以不影響 Codex 執行。
+- `auto-editor.exe` 安裝在 `%APPDATA%\Python\Python314\Scripts`，該路徑不在 PATH；但 `smart_cut.py` 會走 `python -m auto_editor`，所以不影響 Codex 執行。
 - `resegment.py` 不會自動建立輸出資料夾；新影片流程要先建立 `_subtitles/`，否則會 `FileNotFoundError`。
 - PowerShell 操作含空白或 `[Claude]` / `[Codex]` 的路徑時要加引號；含中括號路徑建議用 `-LiteralPath`。
 - `clip_cut.py` 會把 `--segments` 自動依時間排序（避免重疊偵測），所以**無法做倒敘剪輯**。版本 B 原想先放結論再回開場，被排序成順敘，效果略弱於設計。下次要做倒敘需加 `--keep-order` 選項並改寫重疊驗證。

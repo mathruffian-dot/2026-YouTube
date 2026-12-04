@@ -14,7 +14,7 @@
 
 ## Obsidian 第二大腦同步設定
 
-- **Obsidian Vault 根目錄**：`C:\Users\mathr\OneDrive\文件\Secondbrain`
+- **Obsidian Vault 根目錄**：`%USERPROFILE%\OneDrive\文件\Secondbrain`（依你的本機路徑調整）
 - **專案工作筆記**：`專案/2026Youtube/工作筆記.md`
 
 ---

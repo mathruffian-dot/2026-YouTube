@@ -32,10 +32,15 @@
 ```
 2026Youtube/
 ├── CLAUDE.md           # 本檔（Claude Code 讀）
-├── AGENTS.md           # Codex 讀（與本檔對齊）
+├── AGENTS.md           # Codex / ChatGPT App 讀（與本檔對齊）
+├── ANTIGRAVITY.md      # Anti-Gravity 讀（開工/收工 SOP）
 ├── HANDOFF.md          # 雙 AI 共同交班檯
 ├── README.md           # 對人的快速說明
+├── SETUP.md            # 新使用者安裝與個人化清單
+├── 生成影片資訊.txt     # 行銷文案原始規格（正本已併入各總控 skill 的 marketing-spec.md）
 ├── .gitignore
+├── .env.example
+├── scripts/sync-skills.ps1   # 全域 Skill 同步到專案副本
 ├── raw/                # 使用者上傳的原始影片素材
 ├── working/            # 中間產物（SRT、剪輯草稿）
 ├── output/
@@ -44,14 +49,19 @@
 │   └── final/          # 最終交付的成品影片
 ├── projects/           # 一支影片開一個子資料夾，便於管理
 ├── assets/             # 跨影片共用素材
-│   └── persona/        # 人物形象基準照（封面強制使用）
-│       └── 三師爸人物形象照.png
-└── skills/             # 共用 Skill（Claude / Codex 皆可讀取）
-    ├── smart-cut/      # 智能剪口播（auto-editor）
-    ├── audio-to-srt/   # 語音轉字幕（Groq Whisper-large-v3-turbo）
-    ├── cover-image/    # 封面圖生成（OpenAI gpt-image-2）
-    ├── codex-youtube-video-workflow/  # Codex 專用總控工作流
-    └── claude-youtube-video-workflow/ # Claude Code 專用總控工作流
+│   ├── persona/        # 人物形象基準照（封面強制使用；.gitignore，本機自備）
+│   │   └── 三師爸人物形象照.png
+│   └── style/          # 封面風格指南、頻道參考封面、yt-pack 慣例
+├── skills/             # 共用 Skill（Claude / Codex / ChatGPT App 皆可讀取）
+│   ├── smart-cut/      # 智能剪口播（auto-editor，含 VFR 自動轉 CFR）
+│   ├── audio-to-srt/   # 語音轉字幕（Groq Whisper-large-v3-turbo）
+│   ├── cover-image/    # 封面圖生成（OpenAI gpt-image-2）
+│   ├── short-video-workflow/          # 從長片字幕抓亮點產短片（含燒字幕、字卡、9:16）
+│   ├── video-editing-and-subtitles/   # 字幕最終清字與可疑詞偵測
+│   ├── claude-youtube-video-workflow/ # Claude Code 專用總控工作流
+│   ├── codex-youtube-video-workflow/  # Codex CLI 舊版總控工作流
+│   └── chatgpt-youtube-video-workflow/ # ChatGPT App 專用、單一資料夾可分享版總控
+└── skills-backup/      # 舊版總控 Skill 備份（非正本，勿直接使用）
 ```
 
 ## 封面規範（兩條線必讀）
@@ -89,8 +99,10 @@ gpt-image-2 在 edit 模式下會延續人物的臉、髮型、體型、穿著�
 | 語音轉字幕 | `skills/audio-to-srt/SKILL.md` | 剪好的影片/音訊 → SRT |
 | 封面圖生成 | `skills/cover-image/SKILL.md` | 需要 YouTube 封面、社群圖 |
 | 短片亮點剪輯 | `skills/short-video-workflow/SKILL.md` | 從長片字幕抓亮點，產 ≤2 分鐘短片（共用 Claude / Codex） |
+| 字幕最終清字 | `skills/video-editing-and-subtitles/SKILL.md` | 字幕跨段詞彙更正、可疑詞偵測（finalize_subtitles / find_dubious_terms） |
+| ChatGPT App 總控工作流 | `skills/chatgpt-youtube-video-workflow/SKILL.md` | ChatGPT App 跑完整生產線；自帶所有腳本，可單獨分享（不要給 Claude 混用） |
 
-`skills-backup/` 另存 Codex / Claude 兩份總控 Skill，方便複製到其他專案或全域 skills。
+`skills-backup/` 另存 Codex / Claude 兩份總控 Skill 的舊版備份，方便複製到其他專案或全域 skills；**正本以 `skills/` 為準**。腳本同時存在多個 skill 資料夾（如 `smart_cut.py`、`add_end_card.py`、`apply_vocab.py`），修改時請同步每一份，避免分岔。
 
 > Claude Code 端：`audio-to-srt` 與 `cover-image` 仍以全域 `~/.claude/skills/` 為主，本資料夾的副本是給 Codex 讀的「離線版」。`smart-cut` 是專案原生 Skill。
 >

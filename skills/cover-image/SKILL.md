@@ -22,13 +22,13 @@ description: OpenAI gpt-image-2 生圖技能（全域可用）。當使用者要
 - 已安裝 `openai` Python 套件
 
 ## 腳本位置
-`C:/Users/mathr/.claude/skills/draw/draw.py`
+`skills/cover-image/draw.py`（專案根目錄相對路徑；全域安裝版為 `~/.claude/skills/draw/draw.py`）
 
 ## 使用方式
 
 ### 基本呼叫
 ```bash
-python C:/Users/mathr/.claude/skills/draw/draw.py "要畫的內容" --name 檔名前綴
+python skills/cover-image/draw.py "要畫的內容" --name 檔名前綴
 ```
 
 ### 參數

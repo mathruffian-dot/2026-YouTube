@@ -121,7 +121,7 @@ def main() -> None:
     # VFR 與 auto-editor 都在本機暫存區處理，成功後才複製到最終路徑。
     # 這能避免雲端同步資料夾在長時間寫入時把輸出脫水或移除。
     was_vfr = detect_vfr(args.input)
-    with tempfile.TemporaryDirectory(prefix="chatgpt-smart-cut-", dir=temp_root) as tmp:
+    with tempfile.TemporaryDirectory(prefix="smart-cut-", dir=temp_root) as tmp:
         tmp_dir = Path(tmp)
         ae_input = args.input
         if was_vfr:
